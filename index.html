@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>তারিখ ক্যালকুলেটর</title>
+  <meta name="description" content="তারিখের পার্থক্য, বয়স এবং তারিখ যোগ-বিয়োগ ক্যালকুলেটর" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="তারিখ ক্যালকুলেটর" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📅</span>
+        <span class="logo-text">তারিখ ক্যালকুলেটর</span>
+      </div>
+      <div class="today-badge" id="todayBadge"></div>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="diff">তারিখ পার্থক্য</button>
+    <button class="tab-btn" data-tab="age">বয়স</button>
+    <button class="tab-btn" data-tab="addsub">যোগ / বিয়োগ</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Tab 1: Date Difference -->
+    <section class="tab-panel active" id="tab-diff">
+      <div class="card">
+        <h2 class="card-title">দুটি তারিখের পার্থক্য</h2>
+        <div class="form-group">
+          <label>শুরুর তারিখ</label>
+          <input type="date" id="diffStart" class="date-input" />
+        </div>
+        <div class="form-group">
+          <label>শেষের তারিখ</label>
+          <input type="date" id="diffEnd" class="date-input" />
+        </div>
+        <button class="calc-btn" onclick="calcDiff()">হিসাব করো</button>
+
+        <div class="result-box" id="diffResult" style="display:none">
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-val" id="diffDays">0</span>
+              <span class="result-label">দিন</span>
+            </div>
+            <div class="result-item">
+              <span class="result-val" id="diffWeeks">0</span>
+              <span class="result-label">সপ্তাহ</span>
+            </div>
+            <div class="result-item">
+              <span class="result-val" id="diffMonths">0</span>
+              <span class="result-label">মাস</span>
+            </div>
+            <div class="result-item">
+              <span class="result-val" id="diffYears">0</span>
+              <span class="result-label">বছর</span>
+            </div>
+          </div>
+          <p class="result-summary" id="diffSummary"></p>
+          <div class="extra-info" id="diffExtra"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Age Calculator -->
+    <section class="tab-panel" id="tab-age">
+      <div class="card">
+        <h2 class="card-title">বয়স ক্যালকুলেটর</h2>
+        <div class="form-group">
+          <label>জন্মতারিখ</label>
+          <input type="date" id="birthDate" class="date-input" />
+        </div>
+        <div class="form-group">
+          <label>কোন তারিখে বয়স দেখবেন?</label>
+          <input type="date" id="ageCheckDate" class="date-input" />
+          <button class="link-btn" onclick="setAgeToday()">আজকের তারিখ সেট করো</button>
+        </div>
+        <button class="calc-btn" onclick="calcAge()">বয়স বের করো</button>
+
+        <div class="result-box" id="ageResult" style="display:none">
+          <div class="age-display">
+            <div class="age-main">
+              <span class="age-big" id="ageYears">0</span>
+              <span class="age-unit">বছর</span>
+            </div>
+            <div class="age-sub">
+              <span id="ageMonths">0</span> মাস
+              <span class="sep">•</span>
+              <span id="ageDays">0</span> দিন
+            </div>
+          </div>
+          <div class="age-extras" id="ageExtras"></div>
+          <div class="next-bday" id="nextBday"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Add / Subtract -->
+    <section class="tab-panel" id="tab-addsub">
+      <div class="card">
+        <h2 class="card-title">তারিখে যোগ / বিয়োগ</h2>
+        <div class="form-group">
+          <label>শুরুর তারিখ</label>
+          <input type="date" id="addDate" class="date-input" />
+          <button class="link-btn" onclick="setAddToday()">আজকের তারিখ সেট করো</button>
+        </div>
+
+        <div class="operation-row">
+          <div class="form-group half">
+            <label>অপারেশন</label>
+            <select id="addOp" class="select-input">
+              <option value="add">➕ যোগ করো</option>
+              <option value="sub">➖ বিয়োগ করো</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="unit-inputs">
+          <div class="form-group third">
+            <label>বছর</label>
+            <input type="number" id="addYears" class="num-input" value="0" min="0" />
+          </div>
+          <div class="form-group third">
+            <label>মাস</label>
+            <input type="number" id="addMonths" class="num-input" value="0" min="0" />
+          </div>
+          <div class="form-group third">
+            <label>দিন</label>
+            <input type="number" id="addDays" class="num-input" value="0" min="0" />
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calcAddSub()">ফলাফল দেখো</button>
+
+        <div class="result-box" id="addResult" style="display:none">
+          <div class="add-result-main">
+            <span class="add-result-label">ফলাফল তারিখ</span>
+            <span class="add-result-date" id="addResultDate"></span>
+          </div>
+          <p class="result-summary" id="addSummary"></p>
+          <div class="week-info" id="addWeekInfo"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Install PWA Banner -->
+  <div class="install-banner" id="installBanner" style="display:none">
+    <span>📱 হোম স্ক্রিনে যোগ করুন — App হিসেবে ব্যবহার করুন!</span>
+    <div class="install-actions">
+      <button class="install-btn" id="installBtn">ইনস্টল করুন</button>
+      <button class="dismiss-btn" id="dismissBtn">পরে</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
