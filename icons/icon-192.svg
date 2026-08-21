@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="40" fill="#0f172a"/>
+  <rect x="30" y="50" width="132" height="112" rx="14" fill="#131e33" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="30" y="50" width="132" height="44" rx="14" fill="#0ea5e9"/>
+  <rect x="30" y="80" width="132" height="14" fill="#0ea5e9"/>
+  <rect x="56" y="28" width="14" height="40" rx="7" fill="#38bdf8"/>
+  <rect x="122" y="28" width="14" height="40" rx="7" fill="#38bdf8"/>
+  <text x="96" y="82" font-family="Arial" font-size="28" font-weight="bold" fill="white" text-anchor="middle">📅</text>
+  <rect x="48" y="116" width="20" height="16" rx="4" fill="#38bdf8" opacity="0.7"/>
+  <rect x="80" y="116" width="20" height="16" rx="4" fill="#38bdf8" opacity="0.7"/>
+  <rect x="112" y="116" width="20" height="16" rx="4" fill="#6366f1" opacity="0.9"/>
+  <rect x="48" y="144" width="20" height="16" rx="4" fill="#38bdf8" opacity="0.7"/>
+  <rect x="80" y="144" width="20" height="16" rx="4" fill="#38bdf8" opacity="0.7"/>
+  <rect x="112" y="144" width="20" height="16" rx="4" fill="#38bdf8" opacity="0.7"/>
+</svg>
